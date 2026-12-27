@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Helper</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+    background: #17243a;
+}
+
+header h1 {
+    color: #00ffc3;
+}
+
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    padding: 15px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: #263247;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    background: #00ffc3;
+    color: #101827;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin: 10px 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card {
+    background: #17243a;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Study Helper 📚</h1>
+    <p>Your smart learning companion</p>
+</header>
+
+<main>
+
+<h2>Paste Your Study Notes</h2>
+
+<textarea id="notes"
+placeholder="Paste your notes or lesson here..."></textarea>
+
+<br>
+
+<button onclick="summarize()">Summarize Notes</button>
+<button onclick="makeQuestions()">Create Quiz</button>
+<button onclick="makeFlashcards()">Make Flashcards</button>
+
+<div class="card">
+    <h2>Study Results</h2>
+    <div id="result">
+        Your results will appear here.
+    </div>
+</div>
+
+</main>
+
+<footer>
+    AI Study Helper | Open Source Learning Project
+</footer>
+
+<script>
+function getNotes() {
+    return document.getElementById("notes").value.trim();
+}
+
+function summarize() {
+    const text = getNotes();
+
+    if (!text) {
+        alert("Please paste your study notes first!");
+        return;
+    }
+
+    const sentences = text.match(/[^.!?]+[.!?]?/g) || [text];
+    const summary = sentences.slice(0, 3).join(" ");
+
+    document.getElementById("result").innerHTML =
+        "<h3>Summary</h3><p></p>";
+
+    document.querySelector("#result p").textContent = summary;
+}
+
+function makeQuestions() {
+    const text = getNotes();
+
+    if (!text) {
+        alert("Please paste your study notes first!");
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h3>Practice Quiz</h3>" +
+        "<p>1. What is the main topic of these notes?</p>" +
+        "<p>2. Explain the most important idea in your own words.</p>" +
+        "<p>3. What are three key facts you learned?</p>" +
+        "<p>Use your notes to answer these questions.</p>";
+}
+
+function makeFlashcards() {
+    const text = getNotes();
+
+    if (!text) {
+        alert("Please paste your study notes first!");
+        return;
+    }
+
+    const sentences = text.match(/[^.!?]+[.!?]?/g) || [text];
+
+    let cards = "";
+
+    sentences.slice(0, 5).forEach((sentence, i) => {
+        cards += "<div class='card'>" +
+            "<h3>Flashcard " + (i + 1) + "</h3>" +
+            "<p>" + sentence.replace(/</g, "&lt;") +
+            "</p></div>";
+    });
+
+    document.getElementById("result").innerHTML =
+        "<h3>Revision Flashcards</h3>" + cards;
+}
+</script>
+
+</body>
+</html>
